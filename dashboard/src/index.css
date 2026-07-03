@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  background-color: #000000;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.neo-surface {
+  background-color: #000000;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 100% 55% at 50% -12%, rgba(34, 211, 238, 0.14), transparent 52%),
+    radial-gradient(ellipse 45% 35% at 92% 88%, rgba(232, 121, 249, 0.1), transparent 55%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    100% 100%,
+    100% 100%;
+  background-position: center;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-alloy-accent/35 bg-ui-panel/95 p-6 shadow-panel backdrop-blur-sm;
+  }
+  .panel-title {
+    @apply text-xl font-semibold tracking-tight text-ui-ink;
+  }
+  .panel-sub {
+    @apply mt-2 text-base leading-relaxed text-ui-muted;
+  }
+}
+
+.uplot,
+.uplot text,
+.uplot tspan {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace !important;
+  font-size: 14px !important;
+}
+
+.uplot .u-axis text,
+.uplot .u-axis tspan {
+  fill: rgba(241, 245, 249, 0.92) !important;
+}
+
+.uplot .u-legend {
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+.uplot .u-grid .u-path {
+  stroke: rgba(34, 211, 238, 0.16);
+}
