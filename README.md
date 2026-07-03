@@ -4,6 +4,10 @@
 
 The system observes simple analog signals, learns a local baseline, detects sustained context changes, emits explainable telemetry/events and visualizes the device state in a real-time dashboard.
 
+**Dashboard demo:** [samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system](https://samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system/)
+
+The public dashboard demo shows the operator UI. Full realtime telemetry still requires the local Arduino firmware and Node.js serial bridge described below.
+
 ## Why This Project Exists
 
 This project is designed to show embedded + full-stack engineering in one compact system:
@@ -180,6 +184,12 @@ npm run build
 npm run preview
 ```
 
+The dashboard is also deployed to GitHub Pages through GitHub Actions for quick visual review:
+
+```text
+https://samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system/
+```
+
 ## Documentation
 
 Start here:
@@ -213,6 +223,8 @@ The project intentionally avoids cloud inference and camera/vision features. All
 # Русское описание
 
 **Sentinel Edge / Умная-система** — это локальная smart environment система: Arduino-style firmware + Node.js bridge + React/Vite dashboard.
+
+**Dashboard demo:** [samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system](https://samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system/)
 
 Проект показывает связку embedded и full-stack:
 
