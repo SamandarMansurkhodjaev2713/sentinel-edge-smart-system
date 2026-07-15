@@ -1,5 +1,50 @@
 # Sentinel Edge — Smart Environment System
 
+## Русский
+
+**Sentinel Edge / Умная-система** — это локальная smart environment система: Arduino-style firmware + Node.js bridge + React/Vite dashboard.
+
+**Dashboard demo:** [samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system](https://samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system/)
+
+Проект показывает связку embedded и full-stack:
+
+- прошивка на C++/Arduino-style;
+- фильтрация сигналов и адаптивная baseline-модель;
+- anomaly scoring без “магии” и без облака;
+- FSM с понятными состояниями и переходами;
+- serial protocol `TEL` / `EVT` / `CMD`;
+- Node.js bridge из COM-порта в WebSocket;
+- React dashboard с телеметрией, графиками, диагностикой, event log и управлением.
+
+Главная инженерная идея: система не делает фейковые заявления про “AI”, а честно показывает локальную контекстную детекцию нетипичности относительно нормы среды: baseline, dwell, hysteresis, вклад каналов и объяснимые события.
+
+## Локальный запуск
+
+1. Прошить `firmware/main` через Arduino IDE / Arduino CLI.
+2. Запустить bridge:
+
+```bash
+cd bridge
+npm install
+npm start -- COM13
+```
+
+3. Запустить dashboard:
+
+```bash
+cd dashboard
+npm install
+npm run dev
+```
+
+## Почему проект полезен для портфолио
+
+Он показывает, что я могу работать не только с вебом, но и с системами на границе hardware/software: прошивка, протокол, bridge, realtime UI, диагностика, документация, QA и demo deployment.
+
+---
+
+## English
+
 **Sentinel Edge** is a local-only smart environment monitoring prototype built around an Arduino-style embedded core, a Node.js serial bridge and a React/Vite operator dashboard.
 
 The system observes simple analog signals, learns a local baseline, detects sustained context changes, emits explainable telemetry/events and visualizes the device state in a real-time dashboard.
@@ -217,46 +262,3 @@ Start here:
 This is a prototype/demo system. Relay use should be limited to safe low-voltage indicator loads unless the hardware is redesigned and enclosed by a qualified person.
 
 The project intentionally avoids cloud inference and camera/vision features. All runtime behavior is local to the MCU and operator workstation.
-
----
-
-# Русское описание
-
-**Sentinel Edge / Умная-система** — это локальная smart environment система: Arduino-style firmware + Node.js bridge + React/Vite dashboard.
-
-**Dashboard demo:** [samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system](https://samandarmansurkhodjaev2713.github.io/sentinel-edge-smart-system/)
-
-Проект показывает связку embedded и full-stack:
-
-- прошивка на C++/Arduino-style;
-- фильтрация сигналов и адаптивная baseline-модель;
-- anomaly scoring без “магии” и без облака;
-- FSM с понятными состояниями и переходами;
-- serial protocol `TEL` / `EVT` / `CMD`;
-- Node.js bridge из COM-порта в WebSocket;
-- React dashboard с телеметрией, графиками, диагностикой, event log и управлением.
-
-Главная инженерная идея: система не делает фейковые заявления про “AI”, а честно показывает локальную контекстную детекцию нетипичности относительно нормы среды: baseline, dwell, hysteresis, вклад каналов и объяснимые события.
-
-## Локальный запуск
-
-1. Прошить `firmware/main` через Arduino IDE / Arduino CLI.
-2. Запустить bridge:
-
-```bash
-cd bridge
-npm install
-npm start -- COM13
-```
-
-3. Запустить dashboard:
-
-```bash
-cd dashboard
-npm install
-npm run dev
-```
-
-## Почему проект полезен для портфолио
-
-Он показывает, что я могу работать не только с вебом, но и с системами на границе hardware/software: прошивка, протокол, bridge, realtime UI, диагностика, документация, QA и demo deployment.
